@@ -8,7 +8,7 @@ $user = getenv('DB_USER') ?: ($isProduction ? '' : 'root');
 $pass = getenv('DB_PASS') ?: '';
 $dbname = getenv('DB_NAME') ?: ($isProduction ? '' : 'connecthub');
 
-if ($isProduction && ($host === '' || $user === '' || $dbname === '')) {
+if ($isProduction && ($host === '' || $user === '' || $pass === '' || $dbname === '')) {
     error_log('ConnectHub database configuration is incomplete.');
     http_response_code(500);
     exit('Application configuration error.');
